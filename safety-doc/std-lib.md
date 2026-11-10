@@ -43,7 +43,10 @@
 | [2252](https://github.com/rust-lang/stdarch/pull/2252) | _xsetbv, _xgetbv | Document supported-register and legal-value requirements (open) | kiana1kaslana |
 | [2253](https://github.com/rust-lang/stdarch/pull/2253) | _bittest, _bittestandset, _bittestandreset, _bittestandcomplement and their 64-bit variants | Document pointer validity and bit-index bounds (open) | kiana1kaslana |
 | [164241](https://github.com/rust-lang/rust/pull/164241) | core::ptr | Improve safety requirement | yilin0518 |
-| [163918](https://github.com/rust-lang/rust/pull/163918)| __wfi, __wfe, __sev, __sevl, __yield, __nop | remove unsafe mark | yilin0518 |
+| [163918](https://github.com/rust-lang/rust/pull/163918) | __wfi, __wfe, __sev, __sevl, __yield, __nop | remove unsafe mark | yilin0518 |
+| [165019](https://github.com/rust-lang/rust/pull/165019) | from_utf8_unchecked/from_raw_parts | Add safety section | yilin0518 |
+| [165681](https://github.com/rust-lang/rust/pull/165681) | Pattern, Searcher, ReverseSearch | Add safety section | yilin0518 |
+| [165737](https://github.com/rust-lang/rust/pull/165737) | get_unchecked(_mut) | Fix safety section | yilin0518 |
 
 ## Other Rust Contributions
 
@@ -61,3 +64,4 @@ Contributions to the official Rust repository that are outside safety documentat
 | [163952](https://github.com/rust-lang/rust/pull/163952) | alloc/linked_list.rs | Add call-site check | yilin0518 |
 | [163445](https://github.com/rust-lang/rust/pull/163445) | alloc/str.rs| Add call-site check | yilin0518 |
 | [163463](https://github.com/rust-lang/rust/pull/163463) | alloc/string.rs| Add call-site check | yilin0518 |
+| [165017](https://github.com/rust-lang/rust/pull/165017) | rustdoc | distinguish experimental/internal features | yilin0518|
