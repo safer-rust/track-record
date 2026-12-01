@@ -47,6 +47,8 @@
 | [165019](https://github.com/rust-lang/rust/pull/165019) | from_utf8_unchecked/from_raw_parts | Add safety section | yilin0518 |
 | [165681](https://github.com/rust-lang/rust/pull/165681) | Pattern, Searcher, ReverseSearch | Add safety section | yilin0518 |
 | [165737](https://github.com/rust-lang/rust/pull/165737) | get_unchecked(_mut) | Fix safety section | yilin0518 |
+| [2291](https://github.com/rust-lang/stdarch/pull/2291) | aarch64 neon | Add safety section | yilin0518 |
+| [2290](https://github.com/rust-lang/stdarch/pull/2290)| wasm32 atomic operations | Add safety section | yilin0518 |
 
 ## Other Rust Contributions
 
