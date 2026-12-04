@@ -30,13 +30,11 @@
 | [161292](https://github.com/rust-lang/rust/pull/161292) | alloc::Wtf8 | Add safety section and discharge | yilin0518 |
 | [162854](https://github.com/rust-lang/rust/pull/162854) | atomic_load, atomic_store | Add safety section | yilin0518 |
 | [163008](https://github.com/rust-lang/rust/pull/163008) | core::mem::transmute_neo | Add safety section (merged) | kiana1kaslana |
-| [163093](https://github.com/rust-lang/rust/pull/163093) | intrinsic::volatile_copy_memory | Add safety doc (closed: volatile API deprecated) | kiana1kaslana |
 | [163140](https://github.com/rust-lang/rust/pull/163140) | atomic_(cxchg, cxchgweak, xchg, xadd, xsub, and. nand, or, xor, max, min, umax, umin) | Add safety section | yilin0518 |
 | [163141](https://github.com/rust-lang/rust/pull/163141) | disjoint_bitor, unchecked_funnel_shl, unchecked_funnel_shr | Add safety section | yilin0518 |
 | [2243](https://github.com/rust-lang/stdarch/pull/2243) | __arm_mte_create_random_tag, __arm_mte_increment_tag, __arm_mte_exclude_tag, __arm_mte_set_tag, __arm_mte_get_tag, __arm_mte_ptrdiff | Add safety section | yilin0518 |
 | [2241](https://github.com/rust-lang/stdarch/pull/2241) | __wfi, __wfe, __sev, __sevl, __yield, __nop | remove redundant unsafe | yilin0518 |
 | [164213](https://github.com/rust-lang/rust/pull/164213) | LocalWaker::from_raw | Add safety section | yilin0518 |
-| [2245](https://github.com/rust-lang/stdarch/pull/2245) | fxsave/fxrstor, xsave and bittest intrinsics | Add safety sections (closed: split into #2249, #2250, #2251, #2252 and #2253) | kiana1kaslana |
 | [2249](https://github.com/rust-lang/stdarch/pull/2249) | _fxsave, _fxrstor, _fxsave64, _fxrstor64 | Document memory validity, alignment and saved-state requirements (open) | kiana1kaslana |
 | [2250](https://github.com/rust-lang/stdarch/pull/2250) | _xsave, _xsaveopt, _xsavec, _xsaves and their 64-bit variants | Document save-area size, write validity and alignment requirements (open) | kiana1kaslana |
 | [2251](https://github.com/rust-lang/stdarch/pull/2251) | _xrstor, _xrstors and their 64-bit variants | Document restore-area validity, alignment and format requirements (open) | kiana1kaslana |
@@ -56,11 +54,9 @@ Contributions to the official Rust repository that are outside safety documentat
 
 | Pull Request | API | Info | Contributor |
 | --- | --- | --- | --- |
-| [160973](https://github.com/rust-lang/rust/pull/160973) | Vec<T,A>: PartialEq<Cow<'_, [U]>>, &mut [T]: PartialEq<Cow<'_, [U]>> | Add reverse PartialEq impls (closed: superseded by #156160) | kiana1kaslana |
 | [161019](https://github.com/rust-lang/rust/pull/161019) | str::parse, from_ascii_bytes_radix_impl | SWAR acceleration for decimal parse | kiana1kaslana |
 | [161607](https://github.com/rust-lang/rust/pull/161607) | signed integer div/rem methods (i8-i128) | Add #[track_caller] (merged) | kiana1kaslana |
 | [162369](https://github.com/rust-lang/rust/pull/162369) | `recursion_limit` built-in attribute | Document the built-in attribute | kiana1kaslana |
-| [162746](https://github.com/rust-lang/rust/pull/162746) | core::num::bignum | Use u64 limbs (closed: superseded by #162879) | kiana1kaslana |
 | [162879](https://github.com/rust-lang/rust/pull/162879) | core::num::bignum | Use u64 limbs (merged) | kiana1kaslana |
 | [164189](https://github.com/rust-lang/rust/pull/164189) | `windows_subsystem` built-in attribute | Document the built-in attribute (merged) | kiana1kaslana |
 | [163952](https://github.com/rust-lang/rust/pull/163952) | alloc/linked_list.rs | Add call-site check | yilin0518 |
