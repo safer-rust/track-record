@@ -9,3 +9,7 @@ Updates and improvements to unsafe API documentation and related contracts acros
 - [Bevy](safety-doc/bevy.md)
 
 Other contributions to the official Rust repository are listed in a [separate table](safety-doc/std-lib.md#other-rust-contributions).
+
+## API Soundness Bugs
+
+- [Kong atc-router](api-soundness-bugs/atc-router.md)
