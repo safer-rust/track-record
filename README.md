@@ -12,4 +12,4 @@ Other contributions to the official Rust repository are listed in a [separate ta
 
 ## API Soundness Bugs
 
-- [Kong atc-router](api-soundness-bugs/atc-router.md)
+- [View all reports](api-soundness-bugs/soundness-bugs.md)
