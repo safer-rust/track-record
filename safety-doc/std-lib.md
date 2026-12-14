@@ -33,7 +33,6 @@
 | [163140](https://github.com/rust-lang/rust/pull/163140) | atomic_(cxchg, cxchgweak, xchg, xadd, xsub, and. nand, or, xor, max, min, umax, umin) | Add safety section | yilin0518 |
 | [163141](https://github.com/rust-lang/rust/pull/163141) | disjoint_bitor, unchecked_funnel_shl, unchecked_funnel_shr | Add safety section | yilin0518 |
 | [2243](https://github.com/rust-lang/stdarch/pull/2243) | __arm_mte_create_random_tag, __arm_mte_increment_tag, __arm_mte_exclude_tag, __arm_mte_set_tag, __arm_mte_get_tag, __arm_mte_ptrdiff | Add safety section | yilin0518 |
-| [2241](https://github.com/rust-lang/stdarch/pull/2241) | __wfi, __wfe, __sev, __sevl, __yield, __nop | remove redundant unsafe | yilin0518 |
 | [164213](https://github.com/rust-lang/rust/pull/164213) | LocalWaker::from_raw | Add safety section | yilin0518 |
 | [2249](https://github.com/rust-lang/stdarch/pull/2249) | _fxsave, _fxrstor, _fxsave64, _fxrstor64 | Document memory validity, alignment and saved-state requirements (open) | kiana1kaslana |
 | [2250](https://github.com/rust-lang/stdarch/pull/2250) | _xsave, _xsaveopt, _xsavec, _xsaves and their 64-bit variants | Document save-area size, write validity and alignment requirements (open) | kiana1kaslana |
