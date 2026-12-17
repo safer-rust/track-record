@@ -1,6 +1,6 @@
 # API Soundness Bugs
 
-The **11 reports** cover **20 distinct APIs**. The **2 confirmed reports** cover **3 of those APIs**.
+The **12 reports** cover **24 distinct APIs**. The **2 confirmed reports** cover **3 of those APIs**.
 
 | Project | Description | crates.io Downloads | Pull Request/Issue | API | Info | Contributor | Status |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -15,3 +15,4 @@ The **11 reports** cover **20 distinct APIs**. The **2 confirmed reports** cover
 | [not-fl3/macroquad](https://github.com/not-fl3/macroquad) | Cross-platform Rust game engine | [2,242,214](https://crates.io/crates/macroquad) | [1096](https://github.com/not-fl3/macroquad/issues/1096) | `storage::store`, `storage::try_get`, `storage::try_get_mut` | Concurrent calls can race when accessing the global storage map. | DiuDiu777 | pending |
 | [chinedufn/swift-bridge](https://github.com/chinedufn/swift-bridge) | Binding generator for Rust and Swift | [2,238,827](https://crates.io/crates/swift-bridge) | [376](https://github.com/chinedufn/swift-bridge/issues/376) | `RustStr::to_str`, `RustStr::eq`, `FfiSlice::as_slice` | These APIs can access freed memory because the wrappers do not track the lifetime of the source data. | DiuDiu777 | pending |
 | [chinedufn/swift-bridge](https://github.com/chinedufn/swift-bridge) | Binding generator for Rust and Swift | [2,238,827](https://crates.io/crates/swift-bridge) | [377](https://github.com/chinedufn/swift-bridge/issues/377) | `__swift_bridge__RustString_as_str`, `__swift_bridge__RustString_len`, `__swift_bridge__RustString_trim` | The generated wrappers can dereference a null pointer passed from safe Rust. | DiuDiu777 | pending |
+| [tracel-ai/cubecl](https://github.com/tracel-ai/cubecl) | Shared utilities for the CubeCL compute framework (`cubecl-common`) | [2,910,488](https://crates.io/crates/cubecl-common) | [2545](https://github.com/tracel-ai/cubecl/issues/2545) | `LeasePool::acquire`, `LeaseHandle::deref`, `LeaseHandle::deref_mut`, `LeaseHandle::drop` | The returned handle can outlive its pool, so dereferencing or dropping it can access freed memory. | DiuDiu777 | pending |
