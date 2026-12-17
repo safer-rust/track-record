@@ -1,6 +1,6 @@
 # API Soundness Bugs
 
-The **12 reports** cover **24 distinct APIs**. The **2 confirmed reports** cover **3 of those APIs**.
+The **13 reports** cover **30 distinct APIs**. The **2 confirmed reports** cover **3 of those APIs**.
 
 | Project | Description | crates.io Downloads | Pull Request/Issue | API | Info | Contributor | Status |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -16,3 +16,4 @@ The **12 reports** cover **24 distinct APIs**. The **2 confirmed reports** cover
 | [chinedufn/swift-bridge](https://github.com/chinedufn/swift-bridge) | Binding generator for Rust and Swift | [2,238,827](https://crates.io/crates/swift-bridge) | [376](https://github.com/chinedufn/swift-bridge/issues/376) | `RustStr::to_str`, `RustStr::eq`, `FfiSlice::as_slice` | These APIs can access freed memory because the wrappers do not track the lifetime of the source data. | DiuDiu777 | pending |
 | [chinedufn/swift-bridge](https://github.com/chinedufn/swift-bridge) | Binding generator for Rust and Swift | [2,238,827](https://crates.io/crates/swift-bridge) | [377](https://github.com/chinedufn/swift-bridge/issues/377) | `__swift_bridge__RustString_as_str`, `__swift_bridge__RustString_len`, `__swift_bridge__RustString_trim` | The generated wrappers can dereference a null pointer passed from safe Rust. | DiuDiu777 | pending |
 | [tracel-ai/cubecl](https://github.com/tracel-ai/cubecl) | Shared utilities for the CubeCL compute framework (`cubecl-common`) | [2,910,488](https://crates.io/crates/cubecl-common) | [2545](https://github.com/tracel-ai/cubecl/issues/2545) | `LeasePool::acquire`, `LeaseHandle::deref`, `LeaseHandle::deref_mut`, `LeaseHandle::drop` | The returned handle can outlive its pool, so dereferencing or dropping it can access freed memory. | DiuDiu777 | pending |
+| [tursodatabase/libsql](https://github.com/tursodatabase/libsql) | Native Rust bindings for libSQL, a fork of SQLite | [libsql-ffi (2,864,049)](https://crates.io/crates/libsql-ffi)<br>[libsql-sys (2,882,249)](https://crates.io/crates/libsql-sys) | [2376](https://github.com/tursodatabase/libsql/issues/2376) | `libsql_ffi::PageHdrIter::new`, `libsql_ffi::PageHdrIter::next`, `libsql_ffi::PageHdrIterMut::new`, `libsql_ffi::PageHdrIterMut::next`, `libsql_sys::types::PageHdrIter::new`, `libsql_sys::types::PageHdrIter::next` | The safe constructors accept raw pointers. Calling `next` can then dereference an invalid pointer, create an invalid slice, or yield overlapping mutable slices. | DiuDiu777 | pending |
