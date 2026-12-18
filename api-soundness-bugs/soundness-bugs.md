@@ -1,6 +1,6 @@
 # API Soundness Bugs
 
-The **15 reports** cover **36 distinct APIs**. The **3 confirmed reports** cover **4 of those APIs**.
+The **16 reports** cover **37 distinct APIs**. The **3 confirmed reports** cover **4 of those APIs**.
 
 | Project | Description | crates.io Downloads | Pull Request/Issue | API | Info | Contributor | Status |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -19,3 +19,4 @@ The **15 reports** cover **36 distinct APIs**. The **3 confirmed reports** cover
 | [tursodatabase/libsql](https://github.com/tursodatabase/libsql) | Native Rust bindings for libSQL, a fork of SQLite | [libsql-ffi (2,864,049)](https://crates.io/crates/libsql-ffi)<br>[libsql-sys (2,882,249)](https://crates.io/crates/libsql-sys) | [2376](https://github.com/tursodatabase/libsql/issues/2376) | `libsql_ffi::PageHdrIter::new`, `libsql_ffi::PageHdrIter::next`, `libsql_ffi::PageHdrIterMut::new`, `libsql_ffi::PageHdrIterMut::next`, `libsql_sys::types::PageHdrIter::new`, `libsql_sys::types::PageHdrIter::next` | The safe constructors accept raw pointers. Calling `next` can then dereference an invalid pointer, create an invalid slice, or yield overlapping mutable slices. | DiuDiu777 | pending |
 | [futursolo/prokio](https://github.com/futursolo/prokio) | Async runtime for WebAssembly and native targets | [3,375,594](https://crates.io/crates/prokio) | [RustSec PR #3779](https://github.com/rustsec/advisory-db/pull/3779) | `BufReader::poll_next`, `BufWriter::write_str`, `BufWriter::write_char`, `BufWriter::write_fmt`, `BufWriter::drop` | A waker can poll the reader while the writer still holds a mutable reference to the same buffer state, causing overlapping mutable borrows. | DiuDiu777 | pending |
 | [koverstreet/bcachefs-tools](https://github.com/koverstreet/bcachefs-tools) | Linux filesystem and userspace tools for bcachefs | - | [1290](https://github.com/koverstreet/bcachefs-tools/issues/1290) | `maybe_rcu_alloc::allocation` | During RCU reclamation, the layout calculation creates a reference to a value after its destructor has run. | hxuhack | confirmed |
+| [DioxusLabs/dioxus](https://github.com/DioxusLabs/dioxus) | Rust hot-reloading engine for Dioxus (`subsecond`) | [4,020,470](https://crates.io/crates/subsecond) | [6276](https://github.com/DioxusLabs/dioxus/issues/6276) | `subsecond::aslr_reference` | On non-WebAssembly targets, concurrent first calls can cause a data race because the function initializes `MAIN_PTR` without synchronization. | DiuDiu777 | pending |
