@@ -1,6 +1,6 @@
 # API Soundness Bugs
 
-Excluding duplicate reports, the **25 reports** cover **60 distinct APIs**. The **4 confirmed reports** cover **5 of those APIs**.
+Excluding duplicate reports, the **25 reports** cover **60 distinct APIs**. The **5 confirmed reports** cover **6 of those APIs**.
 
 | Project | Description | crates.io Downloads | Pull Request/Issue | API | Info | Contributor | Status |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -28,4 +28,4 @@ Excluding duplicate reports, the **25 reports** cover **60 distinct APIs**. The 
 | [DaniPopes/fixed-cache](https://github.com/DaniPopes/fixed-cache) | Fixed-size, lock-free cache | [6,812,239](https://crates.io/crates/fixed-cache) | [24](https://github.com/DaniPopes/fixed-cache/issues/24) | `Cache::get`, `Cache::clear_slow` | `clear_slow` can drop a cache entry while another thread still borrows it inside `get` to clone its value. | DiuDiu777 | pending |
 | [solana-labs/rbpf](https://github.com/solana-labs/rbpf) | Virtual machine and JIT compiler for eBPF programs (`solana_rbpf`) | [5,816,878](https://crates.io/crates/solana_rbpf) | [RustSec PR #3782](https://github.com/rustsec/advisory-db/pull/3782) | `MemoryMapping::load`, `MemoryMapping::store` | With `MemoryMapping::Identity`, these safe methods can read from or write to invalid host memory addresses, causing undefined behavior. | DiuDiu777 | pending |
 | [rustadopt/jzon-rs](https://github.com/rustadopt/jzon-rs) | Rust JSON implementation continuing json-rust (`jzon`) | [5,994,233](https://crates.io/crates/jzon) | [21](https://github.com/rustadopt/jzon-rs/issues/21) | `Object::insert`, `Object::into_iter` | After inserting a long key, `into_iter` can return a `String` that points to memory already freed by `Key::drop`. | DiuDiu777 | pending |
-| [lance-format/lance](https://github.com/lance-format/lance) | Arrow extensions for the Lance data format (`lance-arrow`) | [6,504,867](https://crates.io/crates/lance-arrow) | [13125](https://github.com/lance-format/lance/issues/13125) | `FloatArray<BFloat16Type>::as_slice` for `FixedSizeBinaryArray` | A byte buffer with an odd offset can yield an unaligned `&[bf16]` through this safe method, causing undefined behavior. | DiuDiu777 | pending |
+| [lance-format/lance](https://github.com/lance-format/lance) | Arrow extensions for the Lance data format (`lance-arrow`) | [6,504,867](https://crates.io/crates/lance-arrow) | [13125](https://github.com/lance-format/lance/issues/13125) | `FloatArray<BFloat16Type>::as_slice` for `FixedSizeBinaryArray` | In release builds, `as_slice` could return a misaligned `&[bf16]`, causing undefined behavior. [PR #13130](https://github.com/lance-format/lance/pull/13130) added an alignment check in all builds. | DiuDiu777 | confirmed |
