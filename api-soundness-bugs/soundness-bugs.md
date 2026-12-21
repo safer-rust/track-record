@@ -1,6 +1,6 @@
 # API Soundness Bugs
 
-Excluding duplicate reports, the **38 reports** cover **104 distinct APIs**. The **7 confirmed reports** cover **9 of those APIs**.
+Excluding duplicate reports, the **39 reports** cover **106 distinct APIs**. The **7 confirmed reports** cover **9 of those APIs**.
 
 | Project | Description | crates.io Downloads | Pull Request/Issue | API | Info | Contributor | Status |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -43,3 +43,4 @@ Excluding duplicate reports, the **38 reports** cover **104 distinct APIs**. The
 | [mozilla/uniffi-rs](https://github.com/mozilla/uniffi-rs) | Multi-language bindings generator for Rust (`uniffi_core`) | [22,185,489](https://crates.io/crates/uniffi_core) | [3134](https://github.com/mozilla/uniffi-rs/issues/3134) | `UniffiForeignPointerCell::set`, `UniffiForeignPointerCell::get` | Safe `set` accepts a non-null dangling pointer. Safe `get` then creates a mutable reference from it. | DiuDiu777 | confirmed |
 | [tafia/quick-protobuf](https://github.com/tafia/quick-protobuf) | Pure Rust Protocol Buffers serializer and deserializer | [38,101,453](https://crates.io/crates/quick-protobuf) | [275](https://github.com/tafia/quick-protobuf/issues/275) | `PackedFixed::at` | Safe `at` reads a generic value from arbitrary bytes. For `T = bool`, byte `2` is an invalid Rust boolean representation. | DiuDiu777 | pending |
 | [fede1024/rust-rdkafka](https://github.com/fede1024/rust-rdkafka) | Rust wrapper for librdkafka | [48,717,527](https://crates.io/crates/rdkafka) | [894](https://github.com/fede1024/rust-rdkafka/issues/894) | `TopicPartitionList::elements`, `TopicPartitionList::elements_for_topic` | Both methods take `&self` but create mutable references through the list's raw element pointer. Calling either again while an earlier result is live creates overlapping mutable references. | DiuDiu777 | pending |
+| [NULLx76/ringbuffer](https://github.com/NULLx76/ringbuffer) | Fixed-size circular buffer | [9,009,161](https://crates.io/crates/ringbuffer) | [154](https://github.com/NULLx76/ringbuffer/issues/154) | `AllocRingBuffer::new`, `AllocRingBuffer::drop` | For a zero-sized element, `new` passes a zero-sized layout to the allocator. The drop path also calls deallocation with that zero-sized layout. | DiuDiu777 | pending |
