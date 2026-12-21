@@ -1,6 +1,6 @@
 # API Soundness Bugs
 
-Excluding duplicate reports, the **39 reports** cover **106 distinct APIs**. The **7 confirmed reports** cover **9 of those APIs**.
+Excluding duplicate reports, the **40 reports** cover **109 distinct APIs**. The **7 confirmed reports** cover **9 of those APIs**.
 
 | Project | Description | crates.io Downloads | Pull Request/Issue | API | Info | Contributor | Status |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -44,3 +44,4 @@ Excluding duplicate reports, the **39 reports** cover **106 distinct APIs**. The
 | [tafia/quick-protobuf](https://github.com/tafia/quick-protobuf) | Pure Rust Protocol Buffers serializer and deserializer | [38,101,453](https://crates.io/crates/quick-protobuf) | [275](https://github.com/tafia/quick-protobuf/issues/275) | `PackedFixed::at` | Safe `at` reads a generic value from arbitrary bytes. For `T = bool`, byte `2` is an invalid Rust boolean representation. | DiuDiu777 | pending |
 | [fede1024/rust-rdkafka](https://github.com/fede1024/rust-rdkafka) | Rust wrapper for librdkafka | [48,717,527](https://crates.io/crates/rdkafka) | [894](https://github.com/fede1024/rust-rdkafka/issues/894) | `TopicPartitionList::elements`, `TopicPartitionList::elements_for_topic` | Both methods take `&self` but create mutable references through the list's raw element pointer. Calling either again while an earlier result is live creates overlapping mutable references. | DiuDiu777 | pending |
 | [NULLx76/ringbuffer](https://github.com/NULLx76/ringbuffer) | Fixed-size circular buffer | [9,009,161](https://crates.io/crates/ringbuffer) | [154](https://github.com/NULLx76/ringbuffer/issues/154) | `AllocRingBuffer::new`, `AllocRingBuffer::drop` | For a zero-sized element, `new` passes a zero-sized layout to the allocator. The drop path also calls deallocation with that zero-sized layout. | DiuDiu777 | pending |
+| [rust-vmm/vm-memory](https://github.com/rust-vmm/vm-memory) | Safe abstractions for accessing VM physical memory | [12,789,331](https://crates.io/crates/vm-memory) | [261](https://github.com/rust-vmm/rust-vmm/issues/261) | `MmapRegion::get_slice`, `VolatileSlice::copy_from`, `ReadVolatile::read_volatile` | Multiple slices from the same mapping can alias. Concurrent safe volatile writes through `copy_from` or `read_volatile` are non-atomic and cause a data race. | DiuDiu777 | pending |
