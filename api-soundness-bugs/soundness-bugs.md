@@ -1,6 +1,6 @@
 # API Soundness Bugs
 
-Excluding duplicate reports, the **39 reports** cover **100 distinct APIs**. The **9 confirmed reports** cover **17 of those APIs**.
+Excluding duplicate reports, the **40 reports** cover **101 distinct APIs**. The **9 confirmed reports** cover **17 of those APIs**.
 
 | Project | Description | crates.io Downloads | Pull Request/Issue | API | Info | Contributor | Status |
 | --- | --- | ---: | --- | --- | --- | --- | --- |
@@ -45,3 +45,4 @@ Excluding duplicate reports, the **39 reports** cover **100 distinct APIs**. The
 | [fede1024/rust-rdkafka](https://github.com/fede1024/rust-rdkafka) | Rust wrapper for librdkafka | [48,717,527](https://crates.io/crates/rdkafka) | [894](https://github.com/fede1024/rust-rdkafka/issues/894) | `TopicPartitionList::elements`, `TopicPartitionList::elements_for_topic` | Both methods take `&self` but create mutable references through the list's raw element pointer. Calling either again while an earlier result is live creates overlapping mutable references. | DiuDiu777 | pending |
 | [NULLx76/ringbuffer](https://github.com/NULLx76/ringbuffer) | Fixed-size circular buffer | [9,009,161](https://crates.io/crates/ringbuffer) | [154](https://github.com/NULLx76/ringbuffer/issues/154) | `AllocRingBuffer::new`, `AllocRingBuffer::drop` | For a zero-sized element, `new` passes a zero-sized layout to the allocator. The drop path also calls deallocation with that zero-sized layout. | DiuDiu777 | pending |
 | [rust-vmm/vm-memory](https://github.com/rust-vmm/vm-memory) | Safe abstractions for accessing VM physical memory | [12,789,331](https://crates.io/crates/vm-memory) | [261](https://github.com/rust-vmm/rust-vmm/issues/261) | `VolatileSlice::copy_from`, `ReadVolatile::read_volatile` | `MmapRegion::get_slice` supplies aliasing handles but performs no memory access itself. The two reported unsound APIs perform non-atomic writes that can race when called concurrently on the same region. | DiuDiu777 | pending |
+| [crossbeam-rs/crossbeam](https://github.com/crossbeam-rs/crossbeam) | Concurrency utilities, including epoch-based garbage collection (`crossbeam-epoch`) | [933,380,577](https://crates.io/crates/crossbeam-epoch) | [1391](https://github.com/crossbeam-rs/crossbeam/issues/1391) | `LocalHandle::pin` | Miri's Stacked Borrows model reports a retagging diagnostic while `pin` dereferences an internal participant pointer. The same safe program passes under Tree Borrows, so the soundness impact remains under review. | DiuDiu777 | pending |
