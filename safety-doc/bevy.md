@@ -11,3 +11,8 @@
 | [Fix use-after-free in single-threaded TaskPool::scope during unwinding](https://github.com/bevyengine/bevy/pull/25248) | TaskPool::scope | fix UB during unwinding | kiana1kaslana |
 | [Fix unsound insert_by_ids with short iterator](https://github.com/bevyengine/bevy/pull/25266) | insert_by_ids | fix UB from short iterator | kiana1kaslana |
 | [Document how to enable `RenderDebugOverlay`](https://github.com/bevyengine/bevy/pull/25554) | RenderDebugOverlay | add documentation (merged) | kiana1kaslana |
+| [Add safety requirements for OwningPtr and MovingPtr](https://github.com/bevyengine/bevy/pull/26930) | OwningPtr, MovingPtr| Modify safety requirement | yilin0518 |
+| [Modify safety requirements of MovingPtr::move_field and move_maybe_uninit_field](https://github.com/bevyengine/bevy/pull/26931) | MovingPtr | Modify safety requirement | yilin0518 |
+| [Add safety requirement for impl_ptr::byte_offset and impl_ptr::byte_add](https://github.com/bevyengine/bevy/pull/26932) | impl_ptr macro | Modify safety requirement | yilin0518 |
+| [Modify safety requirements of Ptr::assert_unique](https://github.com/bevyengine/bevy/pull/26933) | Ptr::assert_unique | Modify safety requirement | yilin0518 |
+| [Add safety requirement for ThinSlicePtr::get_unchecked](https://github.com/bevyengine/bevy/pull/26934) | ThinSlicePtr | Modify safety requirement | yilin0518 |
